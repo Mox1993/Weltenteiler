@@ -1,0 +1,12 @@
+# Sicherheitsnetz, falls der DocumentRoot versehentlich auf das
+# Projektverzeichnis statt auf public/ zeigt. Richtig ist: DocumentRoot
+# auf public/, dann greift diese Datei nie.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+# mod_rewrite verweigert in .htaccess den Dienst, solange weder
+# FollowSymLinks noch SymLinksIfOwnerMatch gesetzt ist. Der Uniform
+# Server liefert "Options Indexes Includes" aus - also hier nachziehen.
+Options -Indexes +FollowSymLinks

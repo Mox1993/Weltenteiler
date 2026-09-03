@@ -1,0 +1,9 @@
+# Alle Anfragen, die keine echte Datei sind, gehen an den Front Controller.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# Verzeichnisauflistung abschalten. FollowSymLinks muss an bleiben,
+# sonst lehnt Apache die RewriteRule oben ab.
+Options -Indexes +FollowSymLinks

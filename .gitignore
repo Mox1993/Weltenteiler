@@ -1,0 +1,6 @@
+/config/config.php
+*.log
+
+# gen_map.py importiert gen_schema.py - Python legt dabei Bytecode ab.
+__pycache__/
+*.pyc
